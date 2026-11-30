@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const VIDEO_ID = "eVqW5T5TQUU";
+const VIDEO_ID = "Z4nzordVmg8";
 const EMBED_SRC = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0`;
 /** The same curve the mobile menu uses. */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
