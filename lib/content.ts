@@ -13,7 +13,7 @@ export type HeadlineSegment = {
 
 export const site = {
   name: "Bullshill",
-  announcement: "Hype is engineered, not hoped for",
+  announcement: "Web3 & Crypto Marketing Agency",
 } as const;
 
 export const nav = {
@@ -58,7 +58,7 @@ export const hero = {
     [{ text: "Million-Dollar Communities.", accent: true }],
   ] satisfies HeadlineSegment[][],
   subcopy:
-    "End-to-end marketing for tokens, memecoins, AI projects and NFTs. We build the community, create the FOMO, and keep the momentum going after launch.",
+    "Bullshill is a full-service Web3 and crypto marketing agency specializing in memecoin marketing, token launches, crypto influencer marketing, community management, and blockchain brand growth.",
   cta: { label: "Book your free strategy call", href: "#contact" },
 } as const;
 
