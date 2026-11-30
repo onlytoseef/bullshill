@@ -1,4 +1,3 @@
-import { footer } from "@/lib/content";
 import { SITE_NAME } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,10 +34,21 @@ export function pageSchema({ path, name, description, type = "WebPage", parents 
       "@type": "Organization",
       "@id": organizationId,
       name: SITE_NAME,
-      url: SITE_URL,
-      description: footer.description,
+      url: absoluteUrl("/"),
+      description: "Web3 and crypto marketing agency specializing in token launches, memecoin marketing and community management.",
       logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png") },
-      sameAs: footer.socials.filter(({ label }) => label !== "Discord").map(({ href }) => href),
+      sameAs: [
+        "https://www.linkedin.com/company/bullshill",
+        "https://www.crunchbase.com/organization/bullshill",
+      ],
+      knowsAbout: [
+        "Web3 Marketing",
+        "Cryptocurrency Marketing",
+        "Memecoin Marketing",
+        "Token Launch Marketing",
+        "Community Management",
+        "Crypto Influencer Marketing",
+      ],
     },
     {
       "@type": "WebSite",
