@@ -11,20 +11,33 @@ nextRequire("@next/env").loadEnvConfig(root, process.env.NODE_ENV !== "productio
 const pgRequire = createRequire(require.resolve("@payloadcms/db-postgres"));
 const { Client } = pgRequire("pg");
 const migrationName = "20261105_094052_initial_cms";
-const contactMigrationName = "20261112_075413_contact_submissions";
+const contactMigrations = [
+  {
+    name: "20261112_075413_contact_submissions",
+    file: "002_contact_submissions.sql",
+    title: "Contact submissions",
+  },
+  {
+    name: "20261130_152813_free_strategy_requests",
+    file: "003_free_strategy_requests.sql",
+    title: "Free strategy requests",
+  },
+];
 
 async function migrateContactSubmissions(client, checkOnly = false) {
-  const { rows } = await client.query(
-    "SELECT 1 FROM public.payload_migrations WHERE name = $1",
-    [contactMigrationName],
-  );
-  if (rows.length) return;
-  if (checkOnly) {
-    console.log("Contact submissions migration is pending.");
-    return;
+  for (const { name, file, title } of contactMigrations) {
+    const { rows } = await client.query(
+      "SELECT 1 FROM public.payload_migrations WHERE name = $1",
+      [name],
+    );
+    if (rows.length) continue;
+    if (checkOnly) {
+      console.log(`${title} migration is pending.`);
+      continue;
+    }
+    await client.query(readFileSync(path.join(root, "migrations", file), "utf8"));
+    console.log(`${title} migration applied.`);
   }
-  await client.query(readFileSync(path.join(root, "migrations/002_contact_submissions.sql"), "utf8"));
-  console.log("Contact submissions table and dashboard relations created.");
 }
 
 async function existingSchemaMatches(client) {

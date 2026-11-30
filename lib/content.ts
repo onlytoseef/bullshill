@@ -99,7 +99,7 @@ export const stats = [
 export const servicesPage = {
   eyebrow: "Our services",
   title: "What We Do",
-  cta: { href: "/#contact" },
+  cta: { href: "/contact#contact-form" },
   items: [
     {
       slug: "ico-token-launches",
@@ -1266,10 +1266,10 @@ export const finalCta = {
 export const footer = {
   description:
     "Bullshill is a Web3 marketing agency that helps token, memecoin, AI and NFT projects grow. We build communities on X, Telegram, Discord and Reddit, and run the content and launch campaigns behind them.",
-  newsletter: {
+  strategyRequest: {
     name: { label: "Your name", placeholder: "Your name" },
     email: { label: "Email address", placeholder: "Enter your email" },
-    button: "Get Your Free Strategy",
+    button: "Request a Free Strategy Call",
   },
   socials: [
     { label: "X", href: "https://x.com/bullshillweb3" },

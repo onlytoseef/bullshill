@@ -1,8 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 /**
- * Contact-form submissions, kept as an archive the team can browse in the
- * Payload admin (`/admin`).
+ * Website inquiries and free strategy requests, kept in the Payload admin.
  *
  * The public form never hits this collection's REST endpoint — it is written
  * through the local API from a server action, which bypasses access control.
@@ -17,8 +16,8 @@ export const ContactSubmissions: CollectionConfig = {
   },
   admin: {
     useAsTitle: "email",
-    defaultColumns: ["name", "email", "phone", "createdAt"],
-    description: "Queries submitted through the website contact form.",
+    defaultColumns: ["name", "email", "requestType", "source", "phone", "createdAt"],
+    description: "Inquiries from the contact page and free strategy requests from the footer.",
   },
   access: {
     read: ({ req: { user } }) => Boolean(user),
@@ -31,5 +30,25 @@ export const ContactSubmissions: CollectionConfig = {
     { name: "phone", type: "text" },
     { name: "email", type: "email", required: true },
     { name: "message", type: "textarea", required: true },
+    {
+      name: "requestType",
+      type: "select",
+      required: true,
+      defaultValue: "contact",
+      options: [
+        { label: "Contact", value: "contact" },
+        { label: "Free Strategy", value: "free-strategy" },
+      ],
+    },
+    {
+      name: "source",
+      type: "select",
+      required: true,
+      defaultValue: "contact-page",
+      options: [
+        { label: "Contact Page", value: "contact-page" },
+        { label: "Footer", value: "footer" },
+      ],
+    },
   ],
 };

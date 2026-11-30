@@ -48,7 +48,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="contact-form" noValidate>
+    <form id="contact-form" onSubmit={onSubmit} className="contact-form">
       {contactPage.fields.map((field) => (
         <label key={field.name} className="contact-field">
           <span>{field.label}</span>
@@ -57,7 +57,9 @@ export function ContactForm() {
             type={field.type}
             placeholder={field.placeholder}
             autoComplete={field.autoComplete}
-            required
+            required={field.name !== "phone"}
+            pattern={field.type === "email" ? /.+@.+\..+/.source : undefined}
+            title={field.type === "email" ? "Enter an email address like name@example.com." : undefined}
           />
         </label>
       ))}
